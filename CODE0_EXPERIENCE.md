@@ -53,3 +53,68 @@ An architecture and implementation roadmap was proposed and reviewed. Implementa
 - Extension: CodeZero
 - Provider: Codex
 - Model: GPT-6.2 Sol
+
+## Activity 02 — Backend Foundation and Database Integration
+
+### Objective
+
+Implement a maintainable Express backend, establish MongoDB Atlas connectivity, configure environment variables, and introduce automated API testing.
+
+### How CodeZero Assisted
+
+- Reviewed the existing repository and backend package configuration.
+- Proposed a modular backend architecture separating Express application logic, database connectivity, and server initialization.
+- Suggested health-check and unknown-route endpoints.
+- Proposed safe error handling to prevent credential exposure.
+- Generated a testing approach using Supertest and Node.js's built-in test runner.
+- Recommended an optional environment-based DNS configuration.
+
+### Independent Verification and Problem Solving
+
+I reviewed and implemented the proposed code manually.
+
+During implementation, I encountered two technical problems:
+
+**Problem 1: MongoDB DNS resolution failure**
+
+- Error encountered: `querySrv ECONNREFUSED`.
+- Investigated DNS resolution using PowerShell and Node.js.
+- Updated the MongoDB Atlas IP access list.
+- Implemented an optional DNS configuration using the `DEVTRACK_DNS_SERVERS` environment variable.
+- Successfully established a MongoDB connection without hardcoding DNS addresses into the application.
+
+**Problem 2: Port conflict**
+
+- Express could not start because port 5000 was already occupied.
+- Used Windows process and network diagnostic commands to identify the Node.js process.
+- Stopped the conflicting process and successfully restarted the backend.
+
+### Testing Results
+
+| Test | Result |
+|---|---|
+| MongoDB Atlas connectivity | Passed |
+| Health endpoint automated test | Passed |
+| Unknown-route automated test | Passed |
+| Express server startup | Passed |
+| Git environment-file exclusion | Passed |
+| Git dependency-folder exclusion | Passed |
+
+Automated test summary: 2 tests passed, 0 failed.
+
+### Learning Outcomes
+
+- Express middleware and REST API fundamentals.
+- Asynchronous JavaScript using async and await.
+- Separation of application logic and server initialization.
+- MongoDB Atlas integration using Mongoose.
+- DNS troubleshooting and environment-based configuration.
+- Automated HTTP testing using Supertest.
+- Port conflict diagnosis and resolution.
+- Secure handling of environment variables.
+
+### Outcome
+
+Successfully implemented the backend foundation for DevTrack. The application connected to MongoDB Atlas, started its HTTP server, and passed both automated API tests.
+
+CodeZero provided implementation guidance, while I reviewed the recommendations, implemented the code, diagnosed runtime problems, and independently verified the results.
