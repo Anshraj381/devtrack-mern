@@ -811,7 +811,8 @@ Suggested demonstration workflow:
 7. Demonstrate validation and deletion.
 8. Review automated testing results.
 
-Demo video: Pending recording.
+**[Watch the DevTrack Project Demo] 
+(https://drive.google.com/file/d/1CEaaSl20MbkyWvXC2H41FWnB19EZlYW7/view?usp=drive_link)**
 
 ---
 
