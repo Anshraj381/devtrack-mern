@@ -179,3 +179,148 @@ Successfully implemented the Issue model and request validation layer without in
 All 14 automated tests passed with zero failures. CodeZero provided implementation guidance, while I reviewed, integrated, and independently executed the tests.
 
 Database persistence and timestamp behavior will be verified during CRUD integration.
+
+## Activity 04 — REST API Development and CRUD Testing
+
+### Objective
+
+Implement a functional REST API for managing developer issues, including CRUD operations, search, filtering, sorting, pagination, dashboard statistics, and centralized error handling.
+
+### How CodeZero Assisted
+
+- Reviewed the existing backend architecture and validation functions.
+- Proposed six REST API endpoints.
+- Generated modular Express controllers and routes.
+- Recommended MongoDB ObjectId validation.
+- Proposed literal, case-insensitive search with escaped regular expression characters.
+- Implemented pagination and sorting logic.
+- Proposed MongoDB aggregation for dashboard statistics.
+- Recommended centralized error handling.
+- Proposed automated API tests and isolated database integration testing.
+
+### Independent Verification and Modifications
+
+I reviewed and manually integrated the proposed implementation.
+
+Since the development environment uses MongoDB Atlas instead of a local MongoDB instance, I adapted the testing strategy to use database-independent API tests with mocked Mongoose operations and separate manual database testing.
+
+During verification, I resolved the following issues:
+
+- Corrected PowerShell variable interpolation when constructing URLs with query parameters.
+- Identified an incomplete automated test file and replaced it with the complete implementation.
+- Verified that unknown query parameters are rejected.
+- Confirmed that partial updates preserve omitted fields and automatically update timestamps.
+
+### Manual API Testing
+
+| Functionality | Result |
+|---|---|
+| Create issue | Passed |
+| Retrieve issue | Passed |
+| Update issue | Passed |
+| Delete issue | Passed |
+| Search | Passed |
+| Status and priority filtering | Passed |
+| Pagination parameters | Passed |
+| Newest sorting | Passed |
+| Dashboard statistics | Passed |
+| Automatic timestamps | Passed |
+| Missing issue handling | Passed |
+
+Manual testing was performed using PowerShell against the running Express server connected to MongoDB Atlas.
+
+### Automated Testing
+
+| Test Category | Passed | Failed |
+|---|---:|---:|
+| Health API tests | 2 | 0 |
+| Mongoose model tests | 5 | 0 |
+| Request validation tests | 7 | 0 |
+| Issue API tests | 3 | 0 |
+| Total | 17 | 0 |
+
+Test command: `npm test`
+
+### Learning Outcomes
+
+- REST API architecture and HTTP methods.
+- Express routing and controllers.
+- Asynchronous error handling.
+- MongoDB CRUD operations.
+- MongoDB aggregation pipelines.
+- Search, filtering, sorting, and pagination.
+- Automated API testing with Supertest.
+- Mocking database operations.
+- Manual API testing using PowerShell.
+
+### Limitations
+
+Database-backed CRUD operations were verified manually. Automated tests use database-independent validation and mocked database operations. A fully automated database integration suite remains a future improvement.
+
+### Outcome
+
+Successfully implemented and verified the DevTrack backend. All six REST API endpoints are functional, and the backend is ready for React frontend integration.
+
+## Activity 05 — React Frontend and Full-Stack Integration Review
+
+### Objective
+
+Review the React frontend, identify functional defects, verify integration with the Express REST API, and improve application reliability and maintainability.
+
+### How CodeZero Assisted
+
+CodeZero performed a static repository review at commit `8ad007d`, examining frontend components, routing, API services, validation utilities, styling, and backend API contracts.
+
+The review identified:
+
+- Create Issue and Issue Details routes rendering placeholder components.
+- PATCH requests unnecessarily sending unchanged fields.
+- Missing form and issue details styling.
+- Edit cancellation remaining available during submission.
+- Missing deletion success notifications.
+- Potential stale search results and late navigation during asynchronous requests.
+- Accessibility improvements and unused development dependencies.
+
+### Evaluation and Implementation
+
+I evaluated the recommendations against the existing application and prioritized functional correctness.
+
+The following changes were implemented:
+
+- Connected CreateIssuePage and IssueDetailsPage to their correct routes.
+- Updated PATCH requests to send only modified fields.
+- Handled unchanged forms without sending empty PATCH requests.
+- Integrated edit cancellation into the reusable IssueForm component.
+- Added responsive form styling, validation messages, action buttons, and issue details styling.
+- Added deletion success notifications to the issue listing page.
+
+The existing modular architecture and centralized API service were retained instead of rewriting the frontend.
+
+### Independent Verification
+
+I independently verified the changes using browser testing and terminal commands.
+
+- Created an issue and verified navigation to its details page.
+- Edited issue status, priority, and resolution notes.
+- Verified persistence after refreshing the browser.
+- Confirmed dashboard statistics updated after resolving an issue.
+- Tested partial PATCH behaviour using two browser tabs.
+- Verified deletion cancellation and successful deletion.
+- Confirmed the deletion success notification.
+- Ran frontend ESLint successfully.
+- Generated a successful production build.
+- Ran all 17 backend automated tests successfully, with zero failures and zero skipped tests.
+
+### Outcome
+
+The review helped identify a critical routing defect that successful lint and build checks had not detected.
+
+The selected improvements resulted in a functional browser-based CRUD workflow, better update behaviour, consistent styling, and clearer user feedback.
+
+### Remaining Limitations
+
+Partial PATCH reduces unintended overwrites of unrelated fields but does not provide complete concurrent-edit conflict protection.
+
+Potential stale results during debouncing, late navigation during pending requests, and additional accessibility improvements remain opportunities for further refinement.
+
+CodeZero performed a read-only review. Implementation decisions and independent verification were performed separately.

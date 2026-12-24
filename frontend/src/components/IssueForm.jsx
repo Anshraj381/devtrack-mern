@@ -19,6 +19,7 @@ export default function IssueForm({
   onSubmit,
   mode = 'create',
   cancelTo = '/issues',
+  onCancel,
 }) {
   const [values, setValues] = useState({
     title: initialValues.title ?? '',
@@ -265,13 +266,23 @@ export default function IssueForm({
 
       <div className="form-actions">
         {!submitting && (
-          <Link
-            className="secondary-button"
-            to={cancelTo}
-          >
-            Cancel
-          </Link>
-        )}
+  onCancel ? (
+    <button
+      type="button"
+      className="secondary-button"
+      onClick={onCancel}
+    >
+      Cancel
+    </button>
+  ) : (
+    <Link
+      className="secondary-button"
+      to={cancelTo}
+    >
+      Cancel
+    </Link>
+  )
+)}
 
         <button
           className="primary-button"

@@ -2,13 +2,12 @@
 import { Route, Routes } from 'react-router-dom';
 
 import AppLayout from './components/AppLayout.jsx';
+
 import DashboardPage from './pages/DashboardPage.jsx';
 import IssuesPage from './pages/IssuesPage.jsx';
+import CreateIssuePage from './pages/CreateIssuePage.jsx';
+import IssueDetailsPage from './pages/IssueDetailsPage.jsx';
 import NotFoundPage from './pages/NotFoundPage.jsx';
-
-function PageHeading({ title }) {
-  return <h1>{title}</h1>;
-}
 
 export default function App() {
   return (
@@ -26,12 +25,12 @@ export default function App() {
 
         <Route
           path="issues/new"
-          element={<PageHeading title="Create issue" />}
+          element={<CreateIssuePage />}
         />
 
         <Route
           path="issues/:id"
-          element={<PageHeading title="Issue details" />}
+          element={<IssueDetailsPage />}
         />
 
         <Route

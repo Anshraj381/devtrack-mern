@@ -65,12 +65,28 @@ function IssueDetails({ id }) {
     return () => controller.abort();
   }, [id]);
 
-  async function updateIssue(values) {
-    const updated = await api.updateIssue(id, values);
+  
+async function updateIssue(values) {
+  const changes = Object.fromEntries(
+    Object.entries(values).filter(
+      ([key, value]) => value !== issue[key]
+    )
+  );
 
-    setIssue(updated);
+  if (Object.keys(changes).length === 0) {
     setEditing(false);
-    setMessage('Issue updated successfully.');
+    setMessage('No changes were made.');
+    return;
+  }
+
+  const updated = await api.updateIssue(
+    id,
+    changes
+  );
+
+  setIssue(updated);
+  setEditing(false);
+  setMessage('Issue updated successfully.');
   }
 
   async function deleteIssue() {
@@ -184,21 +200,13 @@ function IssueDetails({ id }) {
       </header>
 
       {editing ? (
-        <>
-          <button
-            className="text-button edit-cancel"
-            onClick={() => setEditing(false)}
-          >
-            Exit editing
-          </button>
-
-          <IssueForm
-            mode="edit"
-            initialValues={issue}
-            onSubmit={updateIssue}
-          />
-        </>
-      ) : (
+        <IssueForm
+        mode="edit"
+        initialValues={issue}
+        onSubmit={updateIssue}
+        onCancel={() => setEditing(false)}
+  />
+) : (
         <>
           <article className="content-panel">
             <h2>Description</h2>

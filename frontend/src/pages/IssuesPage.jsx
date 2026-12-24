@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react';
 import {
   Link,
   useSearchParams,
+  useLocation,
 } from 'react-router-dom';
 
 import {
@@ -31,6 +32,7 @@ export default function IssuesPage() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
   const [refreshKey, setRefreshKey] = useState(0);
+  const location = useLocation();
 
   const q = searchParams.get('q') || '';
   const status = searchParams.get('status') || '';
@@ -165,6 +167,12 @@ export default function IssuesPage() {
           </Link>
         </div>
       </header>
+
+      {location.state?.message && (
+        <div className="success-panel" role="status">
+            {location.state.message}
+        </div>
+    )}
 
       <div className="content-panel filter-panel">
         <div className="search-field">
