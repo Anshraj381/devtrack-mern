@@ -118,3 +118,64 @@ Automated test summary: 2 tests passed, 0 failed.
 Successfully implemented the backend foundation for DevTrack. The application connected to MongoDB Atlas, started its HTTP server, and passed both automated API tests.
 
 CodeZero provided implementation guidance, while I reviewed the recommendations, implemented the code, diagnosed runtime problems, and independently verified the results.
+
+## Activity 03 — Database Modeling and Request Validation
+
+### Objective
+
+Design a structured Mongoose Issue model and implement reusable request validation for creating and updating issues.
+
+### How CodeZero Assisted
+
+- Reviewed the existing backend architecture and testing configuration.
+- Proposed the Mongoose Issue schema with required fields, default values, enum restrictions, and automatic timestamps.
+- Recommended sharing field definitions between the model and request validation layer to reduce duplication.
+- Proposed separate validation functions for issue creation and partial updates.
+- Generated database-independent model and request validation tests.
+- Explained the differences between MongoDB collections, Mongoose schemas, models, and documents.
+
+### Independent Verification
+
+I reviewed the proposed implementation and manually integrated it into the existing backend.
+
+I verified that:
+
+- Required fields cannot be omitted.
+- Incorrect data types are rejected before Mongoose performs type casting.
+- Unknown fields are rejected.
+- Status and priority values follow the defined enums.
+- String lengths follow the specified constraints.
+- Partial updates preserve omitted fields.
+- Empty update requests are rejected.
+- Model and validation tests run without requiring a live database connection.
+
+### Testing Results
+
+| Test Category | Passed | Failed |
+|---|---:|---:|
+| Existing health API tests | 2 | 0 |
+| Mongoose model tests | 5 | 0 |
+| Request validation tests | 7 | 0 |
+| Total | 14 | 0 |
+
+Test execution command: `npm test`
+
+Total execution time: approximately 1.29 seconds.
+
+### Learning Outcomes
+
+- MongoDB document modeling using Mongoose.
+- Schema-level and request-level validation.
+- Reusable JavaScript functions.
+- Data type checking and input sanitization through whitespace trimming.
+- Partial update handling.
+- Automated unit testing using Node.js.
+- Maintaining consistent validation rules across application layers.
+
+### Outcome
+
+Successfully implemented the Issue model and request validation layer without introducing additional dependencies.
+
+All 14 automated tests passed with zero failures. CodeZero provided implementation guidance, while I reviewed, integrated, and independently executed the tests.
+
+Database persistence and timestamp behavior will be verified during CRUD integration.
